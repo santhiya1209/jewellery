@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+    font-family: 'roboto';
+}
+.navbar-1 {
+    background-color: #6C0808; 
+    padding: 15px 0;
+    text-align: center; 
+}
+
+.navbar-text {
+    color: white; 
+    margin: 0; 
+    font-size: 1.2em; 
+}
+
+@media (max-width: 600px) {
+    .navbar-1 {
+        padding: 10px 0;
+    }
+
+    .navbar-text {
+        font-size: 1em; 
+    }
+}
+/*navbar*/
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    border: 2px solid #6C0808;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img {
+    width:100%;
+    height: 80px; /* Adjust logo size */
+}
+
+/* Main navigation links */
+.nav-links {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    gap: 30px; /* Equal gap between links */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Hover effect color */
+}
+
+/* Search bar and icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    border: 2px solid #6C0808;
+    border-radius: 5px;
+    padding: 8px 30px 8px 15px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+    pointer-events: none; /* Prevents icon from blocking input focus */
+}
+
+.nav-icons a {
+    color: black;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icons a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu button for small screens */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- Responsive Styling (Media Queries) --- */
+
+/* For smaller screens (e.g., tablets and mobile) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+        width:100;
+        height: 100px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        text-align: center;
+        overflow: hidden;
+        max-height: 0; /* Initially hidden */
+        transition: max-height 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        max-height: 300px; /* Expands when active */
+    }
+    .nav-links a {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-icons {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-box {
+        order: -1; /* Puts search bar first in the mobile icon group */
+        width: calc(100% - 100px); /* Adjusts width for icons */
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+/*container*/
+.product-container {
+    display: flex; /* Enables Flexbox for the container */
+    flex-wrap: wrap; /* Allows items to wrap onto the next line on smaller screens */
+    align-items: center; /* Vertically aligns items in the center */
+    padding: 20px;
+    max-width: 1200px; /* Limits the container width for large screens */
+    margin: 0 auto; /* Centers the container horizontally */
+    border: 1px solid #474141;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    flex: 1; /* Allows the image section to grow and shrink */
+    min-width: 300px; /* Ensures the image doesn't become too small */
+    padding: 20px;
+    text-align: center;
+}
+
+.product-image img {
+    max-width: 100%; /* Makes the image responsive */
+    height: 500px; /* Maintains aspect ratio */
+    border-radius: 4px;
+}
+
+.product-details {
+    flex: 2; /* Allows the details section to take up more space */
+    min-width: 300px; /* Ensures details don't get too cramped */
+    padding: 20px;
+    text-align: center; /* Centers the text and buttons within this section */
+}
+
+.product-title {
+    font-size: 2.5em;
+    color: black;
+    margin-bottom: 10px;
+}
+
+.price-section {
+    margin-bottom: 20px;
+}
+
+.price-button {
+    background-color: gainsboro; /* Gold color for price button */
+    color: black;
+    padding: 10px 20px;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-right: 15px;
+}
+
+.ask-price-link {
+    color: blue;
+    text-decoration: underline;
+    font-size: 1.4em;
+}
+
+.description {
+    font-size: 1.8em;
+    color: black;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.product-subtitle {
+    font-size: 1.1em;
+    color: black;
+    margin-bottom: 15px;
+}
+
+.button-group {
+    display: flex; /* Arranges collection buttons horizontally */
+    flex-wrap: wrap;
+    justify-content: center; /* Centers the buttons horizontally */
+    gap: 10px; /* Space between buttons */
+    margin-bottom: 25px;
+}
+
+.collection-button {
+    background-color: #afa6a6;
+    color: black;
+    padding: 8px 15px;
+    border: 1px solid black;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.action-buttons {
+    display: flex; /* Arranges action buttons horizontally */
+    flex-wrap: wrap;
+    justify-content: center; /* Centers the buttons horizontally */
+    gap: 20px;
+}
+
+.request-details-button,
+.pay-now-button {
+    background-color: #6C0808; /* Gold color */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    min-width: 180px; /* Ensures buttons are readable */
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .product-container {
+        flex-direction: column; /* Stacks image and details vertically on smaller screens */
+        text-align: center;
+    }
+
+    .product-details,
+    .product-image {
+        min-width: unset; /* Removes minimum width constraint */
+        width: 100%; /* Takes full width */
+    }
+
+    .product-title {
+        font-size: 2em;
+    }
+
+    .product-subtitle {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .price-button,
+    .ask-price-link,
+    .request-details-button,
+    .pay-now-button,
+    .collection-button {
+        padding: 8px 15px; /* Adjust padding for smaller buttons */
+        font-size: 0.9em;
+    }
+
+    .request-details-button,
+    .pay-now-button {
+        min-width: 140px;
+    }
+}
+/*image*/
+/* Ensure the container has a defined height */
+.image-container {
+  width: 100%;
+  height: 600px; /* Example height. Can be pixels, vh, or any unit. */
+  overflow: hidden; /* Hide any part of the image that spills out */
+  position: relative; /* Establish a positioning context for the image */
+}
+
+/* Style the image to fill the container responsively */
+.responsive-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This is the key property */
+}
+
+/* For a full-screen container */
+.fullscreen-container {
+  width: 100%;
+  height: 100vh; /* 100% of the viewport height */
+  overflow: hidden;
+  position: relative;
+}
+/*container-1*/
+/* Style for the main container */
+.container-1 {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 1400px; /* Sets a maximum width for larger screens */
+    margin: 20px auto; /* Centers the container on the page */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for the text content inside the container */
+.text-content {
+    display: flex; /* Uses Flexbox for alignment */
+    flex-direction: column; /* Stacks items vertically */
+    align-items: flex-start; /* Aligns content to the left */
+    text-align: left;
+}
+
+/* Style for the main title */
+.text-content h1 {
+    font-size: 2em;
+    color: #6C0808;
+    margin-bottom: 0.2em; /* Adjusts spacing below the title */
+}
+
+/* Style for the subtitle */
+.text-content h2 {
+    font-size: 1.5em;
+    color: black;
+    margin-top: 0; /* Removes default top margin for subtitle */
+    margin-bottom: 1em;
+}
+
+/* Style for all paragraphs */
+.text-content p {
+    font-size: 1.4em;
+    color: black;
+    line-height: 1.6;
+    margin: 0 0 1em 0; /* Adds spacing between paragraphs */
+}
+
+/* Responsive adjustments for smaller screens */
+/* The layout automatically adjusts because of the `max-width` on the container,
+   but you can use media queries for more specific changes. */
+@media (max-width: 600px) {
+    .container-1 {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .text-content h1 {
+        font-size: 2em;
+    }
+
+    .text-content h2 {
+        font-size: 1.2em;
+    }
+}
+.left-title-container{
+    float: left;
+    margin-top:-25px;
+    padding:30px;
+}
+/*container-2*/
+/* Flexbox for the main container */
+.container-2 {
+    display: flex;
+    flex-wrap: wrap; /* Allows columns to stack on smaller screens */
+    min-height: 100vh;
+}
+
+/* Left side styling (Form content) */
+.left-side {
+    flex: 1;
+    padding: 20px;
+    background-color: #fff;
+    min-width: 300px; /* Minimum width to prevent content from getting too narrow */
+}
+
+/* Right side styling (Image) */
+.right-side {
+    flex: 1;
+    display: flex; /* Helps center and control the image */
+   
+}
+
+.responsive-image {
+    width: 100%;
+    height: 550px;
+    object-fit: cover; /* Crops and fits the image to cover the entire container */
+    display: block;
+}
+
+/* Form element styling */
+.form-group {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 1.6rem;
+}
+
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.quantity-controls,
+.price-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* Custom button and dropdown styling */
+.dropdown-button {
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.dropdown-arrow {
+    margin-left: 10px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.quantity-dropdown:hover .dropdown-content,
+.price-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.price-button,
+.send-message-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.price-button {
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+}
+
+.send-message-button {
+    background-color: #ff9900;
+    color: #fff;
+    width: 100%;
+}
+
+/* Product details section */
+.product-details {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    background-color: #F8B0B0;
+}
+
+.color-box {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.color-swatch {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+}
+.send-message-button{
+    background-color: #6C0808;
+    width:100%;
+    margin:0 auto;
+}
+
+.pink-color {
+    background-color: #ffc0cb;
+}
+
+.note {
+    font-style: italic;
+    color: black;
+    margin: 0;
+}
+
+.product-details ul {
+    list-style-type: none; /* Removes default bullet points */
+    padding-left: 0;
+}
+
+.product-details ul li {
+    margin-bottom: 5px;
+    position: relative;
+    padding-left: 20px;
+    
+}
+
+.product-details ul li::before {
+    content: "•"; /* Custom bullet point */
+    position: absolute;
+    left: 0;
+    color: #ff9900;
+}
+
+/* Media query for responsive layout on smaller screens */
+@media (max-width: 768px) {
+    .container-2 {
+        flex-direction: column; /* Stack columns vertically */
+    }
+
+    .right-side {
+        height: 50vh; /* Give image a fixed height on mobile */
+    }
+}
+/*footer*/
+.site-footer {
+    background-color: #6C0808;
+    color: #f2f2f2;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-logo img {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.footer-section h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+}
+
+/* Contact Section Icons */
+.contact-info .contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.contact-info .contact-icon {
+    font-size: 18px;
+    color: #fff; /* White icon color */
+    margin-right: 10px;
+    padding-top: 2px;
+}
+
+/* Social Media Section Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icon {
+    font-size: 20px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+.social-icon.facebook {
+    background-color: #3b5998;
+}
+
+.social-icon.instagram {
+    background: #f09433;
+    background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.whatsapp {
+    background-color: #25d366;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid white;
+}
+
+.footer-bottom p {
+    font-size: 22px;
+    color: white;
+}
+
+/* Responsive Design using Media Queries */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-section {
+        border-bottom: 1px solid #444;
+        padding-bottom: 20px;
+    }
+    
+    .footer-section:last-child {
+        border-bottom: none;
+    }
+    
+    .footer-section h4 {
+        border-bottom: none;
+    }
+    
+    .contact-info .contact-item {
+        justify-content: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+</style>
+</head>
+<body>
+     <nav class="navbar-1">
+        <p class="navbar-text">Unlock joy with extra discount on eGift card <u>Shop now</u></p>
+    </nav>
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">
+                <img src="images/logo1.png" alt="Logo" width="100%" height="100%">
+            </a>
+        </div>  
+        <nav class="nav-links" id="navLinks">
+            <a href="#">Home</a>
+            <a href="#">New Arrivals</a>
+            <a href="#">Categories</a>
+            <a href="#">Bridal</a>
+            <a href="#">Craft</a>
+            <a href="#">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search"></i>
+            </div>
+            <a href="#"><i class="fa fa-user"></i></a>
+            <a href="#"><i class="fa fa-shopping-cart"></i></a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="product-container">
+    <div class="product-image">
+        <img src="images/na5.jpg" alt="Bridal Jewellery">
+    </div>
+    <div class="product-details">
+        <h2 class="product-title">Bridal Jewellery</h2>
+        <div class="price-section">
+            <button class="price-button">Quantity</button>
+            <a href="#" class="ask-price-link"><u>Ask for Price</u></a>
+        </div>
+        <p class="description">Want to know more about the item?</p>
+        <h3 class="product-subtitle">Tell Us about the details you need.</h3>
+        <div class="button-group">
+            <button class="collection-button">Photos</button>
+            <button class="collection-button">Videos</button>
+            <button class="collection-button">Price</button>
+            <button class="collection-button">Specifications</button>
+        </div>
+        <div class="action-buttons">
+            <button class="request-details-button">Request for Details</button>
+            <button class="pay-now-button">Pay Now</button>
+        </div>
+    </div>
+</div>
+<br>
+<br>
+<div class="image-container">
+  <img src="images/bridal1.png" alt="A responsive image" class="responsive-image">
+</div>
+
+ <div class="container-1">
+        <div class="text-content">
+            <h1>Company profile</h1>
+            <h2>Sample Jewellery</h2>
+            <p>No 262,272, 4th Street, Saibaba Colony, Coimbatore - 641011 (K.K.Pudur)</p>
+            <p>Www.Jewellery.In</p>
+            <p>Open Now : Mon - Sun :- 09.00 Am - 09:00 Pm</p>
+            <p>Hours And Services May Be Differ</p>
+        </div>
+    </div>
+
+    
+  <br>
+    <div class="container-2">
+        <div class="left-side">
+            <form>
+                <div class="form-group">
+                    <label for="recipient">To : sample jewellery </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantity:</label>
+                    <div class="quantity-controls">
+                        <input type="number" id="quantity" name="quantity" value="10" min="1">
+                        <div class="quantity-dropdown">
+                            <button class="dropdown-button" type="button">
+                                Piece <span class="dropdown-arrow">&#9660;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Type product details..."></textarea>
+                </div>
+                
+                <div class="product-details">
+                    <div class="color-box">
+                        <div class="color-swatch pink-color"></div>
+                        <p class="note">Note :</p>
+                    </div>
+                    <p>For better quotations include :</p>
+                    <ul>
+                        <li>A self introduction</li>
+                        <li>Special requests, if any</li>
+                    </ul>
+                    <p>
+                        Your message must be between 1 - 200 characters
+                    </p>
+                </div>
+
+                <button type="submit" class="send-message-button">Send Your Message</button>
+            </form>
+        </div>
+        
+        <div class="right-side">
+            <img src="images/bridal2.png" alt="Elegant Jewellery" class="responsive-image">
+        </div>
+    </div>
+
+    <div class="image-container">
+  <img src="images/review.png" alt="A responsive image" class="responsive-image" width="100">
+</div>
+
+ <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section company-info">
+                <a href="#" class="footer-logo">
+                    <img src="images/fl1.png" alt="Company Logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Bridal</a></li>
+                    <li><a href="#">Craft</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                 <a href="#" class="footer-logo">
+                    <img src="images/fl2.png" alt="Company Logo">
+                </a>
+            </div>
+
+            
+            <div class="footer-section">
+                <h4>USEFUL LINKS</h4>
+                <ul>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Return / Refunds</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section contact-info">
+                <h4>CONTACT US</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <p>Manek Ratna
+                      <br>3rd Floor, Block No. 304,
+                      <br>Ryna Arcade, Zakeria Road, Malad(west),
+                      <br>Maharastra, Mumbai, Pincode : 400064
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <p>+91 8879438031</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-info-circle contact-icon"></i>
+                    <p>info@manekratna.com</p>
+                </div>
+                 <div class="footer-section social-media">
+                <h4>Keep In Touch</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            </div>
+
+           
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2021-2025 www.Manekratna.Com All Rights Reserved.</p>
+        </div>
+    </footer>
+
+     <script src="js/script.js"></script>
+</body>
+</html>
+    

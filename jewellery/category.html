@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+    font-family: 'roboto';
+}
+.navbar-1 {
+    background-color: #6C0808; 
+    padding: 15px 0;
+    text-align: center; 
+}
+
+.navbar-text {
+    color: white; 
+    margin: 0; 
+    font-size: 1.2em; 
+}
+
+@media (max-width: 600px) {
+    .navbar-1 {
+        padding: 10px 0;
+    }
+
+    .navbar-text {
+        font-size: 1em; 
+    }
+}
+/*navbar*/
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    border: 2px solid #6C0808;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img {
+    width:100%;
+    height: 80px; /* Adjust logo size */
+}
+
+/* Main navigation links */
+.nav-links {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    gap: 30px; /* Equal gap between links */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Hover effect color */
+}
+
+/* Search bar and icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    border: 2px solid #6C0808;
+    border-radius: 5px;
+    padding: 8px 30px 8px 15px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+    pointer-events: none; /* Prevents icon from blocking input focus */
+}
+
+.nav-icons a {
+    color: black;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icons a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu button for small screens */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- Responsive Styling (Media Queries) --- */
+
+/* For smaller screens (e.g., tablets and mobile) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+        width:100;
+        height: 100px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        text-align: center;
+        overflow: hidden;
+        max-height: 0; /* Initially hidden */
+        transition: max-height 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        max-height: 300px; /* Expands when active */
+    }
+    .nav-links a {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-icons {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-box {
+        order: -1; /* Puts search bar first in the mobile icon group */
+        width: calc(100% - 100px); /* Adjusts width for icons */
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+}
+.main-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: white;
+}
+
+/* Left Panel: Fixed image container */
+.left-panel {
+    position: fixed; /* Fixes the panel to the viewport */
+    top: 0;
+    left: 0;
+    width: 30%; /* Set a width for the left panel */
+    height: 100vh; /* Full viewport height */
+    overflow: hidden; /* Prevents image overflow */
+}
+
+.image-box {
+    width: 100%;
+    height: 100%;
+}
+
+.image-box img {
+    margin-bottom: 30px;
+    width: 80%;
+    height:auto;
+    object-fit: cover; /* Ensures the image covers the container without distortion */
+}
+
+/* Right Panel: Content container */
+.right-panel {
+    margin-left: 30%; /* Pushes the right panel to start after the fixed left panel */
+    width: 70%;
+    padding: 20px;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.categories ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.categories a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.categories a:hover {
+    color: #007bff;
+}
+
+/* Custom dropdown styling */
+.sort-dropdown {
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.sort-dropdown select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 8px 30px 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.dropdown-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #333;
+    pointer-events: none; /* Allows clicks to pass through to the select element */
+}
+
+/* Sample content list */
+.item-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.item {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column; /* Stacks the content vertically */
+    }
+
+    .left-panel {
+        position: relative; /* Image container no longer fixed */
+        width: 100%;
+        height: 300px; /* Set a specific height for the image */
+    }
+
+    .right-panel {
+        margin-left: 0; /* Resets the margin for full width */
+        width: 100%;
+    }
+}
+/*container-2*/
+/* Container for the cards */
+.container-2 {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap onto the next line */
+    justify-content: center;
+    gap: 20px; /* Space between cards */
+    max-width: 1300px;
+    margin: 0 auto; /* Center the container */
+}
+
+/* Individual card styling */
+.card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(195, 10, 10, 0.875);
+    text-align: center;
+    flex: 1 1 300px; /* Flex-grow, flex-shrink, and flex-basis */
+    max-width: 500px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Product image styling */
+.card-image {
+    width: 100%;
+    height: 60%;;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Title styling */
+.card-title {
+    font-size: 1.2em;
+    margin: 0 0 10px 0;
+    color:black;
+}
+
+/* Price container for layout */
+.price-container {
+    margin-bottom: 15px;
+}
+
+/* Styling for the original/wrong price */
+.wrong-price {
+    color: #8d0909; /* Dark Brown color */
+    text-decoration: line-through; /* Cross out the price */
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+/* Styling for the current price */
+.current-price {
+    color: black;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* Add to cart button styling */
+.add-to-cart {
+    background-color: white;
+    color: #6C0808;
+    border: 1px solid #6C0808;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: gainsboro;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card {
+        flex: 1 1 45%; /* Two cards per row on tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        flex: 1 1 90%; /* One card per row on mobile devices */
+    }
+}
+/*footer*/
+.site-footer {
+    background-color: #6C0808;
+    color: #f2f2f2;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-logo img {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.footer-section h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+}
+
+/* Contact Section Icons */
+.contact-info .contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.contact-info .contact-icon {
+    font-size: 18px;
+    color: #fff; /* White icon color */
+    margin-right: 10px;
+    padding-top: 2px;
+}
+
+/* Social Media Section Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icon {
+    font-size: 20px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+.social-icon.facebook {
+    background-color: #3b5998;
+}
+
+.social-icon.instagram {
+    background: #f09433;
+    background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.whatsapp {
+    background-color: #25d366;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid white;
+}
+
+.footer-bottom p {
+    font-size: 22px;
+    color: white;
+}
+
+/* Responsive Design using Media Queries */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-section {
+        border-bottom: 1px solid #444;
+        padding-bottom: 20px;
+    }
+    
+    .footer-section:last-child {
+        border-bottom: none;
+    }
+    
+    .footer-section h4 {
+        border-bottom: none;
+    }
+    
+    .contact-info .contact-item {
+        justify-content: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+
+</style>
+</head>
+<body>
+     <nav class="navbar-1">
+        <p class="navbar-text">Unlock joy with extra discount on eGift card <u>Shop now</u></p>
+    </nav>
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">
+                <img src="images/logo1.png" alt="Logo" width="100%" height="100%">
+            </a>
+        </div>  
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="newarrivals.html">New Arrivals</a>
+            <a href="category.html">Categories</a>
+            <a href="bridal.html">Bridal</a>
+            <a href="craft.html">Craft</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search"></i>
+            </div>
+            <a href="login.html"><i class="fa fa-user"></i></a>
+            <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+    <div class="left-panel">
+        <div class="image-box">
+            <img src="images/category.png" alt="Placeholder Image">
+        </div>
+    </div>
+
+    
+    <div class="right-panel">
+        <div class="content-header">
+            <div class="categories">
+                <h3>Categories</h3>
+    
+            </div>
+
+           
+            <div class="sort-dropdown">
+                <label for="sort-by">Sort by:</label>
+                <div class="dropdown-wrapper">
+                    <select id="sort-by" name="sort-by">
+                        <option value="whats-new">What's New</option>
+                        <option value="price-low-high">Price: Low to High</option>
+                        <option value="price-high-low">Price: High to Low</option>
+                    </select>
+                    <span class="dropdown-icon">
+                        <i class="fas fa-caret-down"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+      <div class="container-2">
+        <div class="card">
+            <img src="images/cc1.jpg" alt="Product Image 1" class="card-image">
+            <h3 class="card-title">Bridal Jewellery</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>    
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="images/cc2.jpg" alt="Product Image 2" class="card-image">
+            <h3 class="card-title">Dhokra Art Jewelry-Red Beads</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>
+                
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+      
+    </div>
+     <br>
+       <br>
+    <div class="container-2">
+        <div class="card">
+            <img src="images/cc3.jpg" alt="Product Image 1" class="card-image">
+            <h3 class="card-title">Bridal Jewellery</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>    
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+            <img src="images/b8.jpg" alt="Product Image 2" class="card-image">
+            <h3 class="card-title">Dhokra Art Jewelry-Red Beads</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>
+             </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>    
+    </div>
+    <br>
+    <br>
+
+    <div class="container-2">
+        <div class="card">
+            <img src="images/cc5.jpg" alt="Product Image 1" class="card-image">
+            <h3 class="card-title">Bridal Jewellery</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>    
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+            <img src="images/cc6.jpg" alt="Product Image 2" class="card-image">
+            <h3 class="card-title">Dhokra Art Jewelry-Red Beads</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>
+             </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>    
+    </div>
+    <br>
+    <br>
+    <div class="container-2">
+        <div class="card">
+            <img src="images/cart2.jpg" alt="Product Image 1" class="card-image">
+            <h3 class="card-title">Bridal Jewellery</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>    
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+            <img src="images/cc7.jpg" alt="Product Image 2" class="card-image">
+            <h3 class="card-title">Dhokra Art Jewelry-Red Beads</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>
+             </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>    
+    </div>
+    <br>
+    <br>
+    <div class="container-2">
+        <div class="card">
+            <img src="images/cc8.jpg" alt="Product Image 1" class="card-image">
+            <h3 class="card-title">Bridal Jewellery</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>    
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+        
+        <div class="card">
+            <img src="images/cc9.jpg" alt="Product Image 2" class="card-image">
+            <h3 class="card-title">Dhokra Art Jewelry-Red Beads</h3>
+            <div class="price-container">
+                <span class="current-price">₹888</span>
+                <span class="wrong-price">₹1250</span>
+             </div>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>    
+    </div>
+  <br>
+  <br>
+     <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section company-info">
+                <a href="#" class="footer-logo">
+                    <img src="images/fl1.png" alt="Company Logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Bridal</a></li>
+                    <li><a href="#">Craft</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                 <a href="#" class="footer-logo">
+                    <img src="images/fl2.png" alt="Company Logo">
+                </a>
+            </div>
+
+            
+            <div class="footer-section">
+                <h4>USEFUL LINKS</h4>
+                <ul>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Return / Refunds</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section contact-info">
+                <h4>CONTACT US</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <p>Manek Ratna
+                      <br>3rd Floor, Block No. 304,
+                      <br>Ryna Arcade, Zakeria Road, Malad(west),
+                      <br>Maharastra, Mumbai, Pincode : 400064
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <p>+91 8879438031</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-info-circle contact-icon"></i>
+                    <p>info@manekratna.com</p>
+                </div>
+                 <div class="footer-section social-media">
+                <h4>Keep In Touch</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            </div>
+
+           
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2021-2025 www.Manekratna.Com All Rights Reserved.</p>
+        </div>
+    </footer>
+
+     <script src="js/script.js"></script>
+</body>
+</html>
+
+    
+    
+    
+    
+
+    
+
+
+
+    

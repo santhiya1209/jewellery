@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+    font-family: 'roboto';
+}
+.navbar-1 {
+    background-color: #6C0808; 
+    padding: 15px 0;
+    text-align: center; 
+}
+
+.navbar-text {
+    color: white; 
+    margin: 0; 
+    font-size: 1.2em; 
+}
+
+@media (max-width: 600px) {
+    .navbar-1 {
+        padding: 10px 0;
+    }
+
+    .navbar-text {
+        font-size: 1em; 
+    }
+}
+/*navbar*/
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img {
+    width:100%;
+    height: 80px; /* Adjust logo size */
+}
+
+/* Main navigation links */
+.nav-links {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    gap: 30px; /* Equal gap between links */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Hover effect color */
+}
+
+/* Search bar and icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    border: 2px solid #6C0808;
+    border-radius: 5px;
+    padding: 8px 30px 8px 15px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+    pointer-events: none; /* Prevents icon from blocking input focus */
+}
+
+.nav-icons a {
+    color: black;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icons a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu button for small screens */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- Responsive Styling (Media Queries) --- */
+
+/* For smaller screens (e.g., tablets and mobile) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+        width:100;
+        height: 100px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        text-align: center;
+        overflow: hidden;
+        max-height: 0; /* Initially hidden */
+        transition: max-height 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        max-height: 300px; /* Expands when active */
+    }
+    .nav-links a {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-icons {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-box {
+        order: -1; /* Puts search bar first in the mobile icon group */
+        width: calc(100% - 100px); /* Adjusts width for icons */
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+/*container*/
+.hero-container {
+    width: 100%;
+    height: 300px; 
+    background-image: url('images/cpic.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    text-align: center;
+}
+
+/* Optional: Add media queries for specific adjustments if needed */
+@media (max-width: 768px) {
+    .hero-container {
+        height: 80vh; 
+    }
+} 
+/*card container*/
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto; 
+    text-align: center; 
+}
+/* Flexbox container for cards */
+.card-container {
+    display: flex;
+    justify-content: center; 
+    flex-wrap: wrap; /* Allow cards to wrap to the next line on smaller screens */
+    gap: 20px; /* Space between the cards */
+    margin-top: -25px;
+}
+
+/* Individual card styling */
+.card {
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 300px; /* Fixed width for larger screens */
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Subtle lift effect on hover */
+}
+
+/* Icon styling */
+.icon-container {
+    font-size: 3rem;
+    color: gray;
+    margin-bottom: 15px;
+}
+
+/* Button styling */
+.check-button, .book-button, .purchase-button {
+    background-color: #6C0808;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.check-button:hover, .book-button:hover, .purchase-button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive behavior for smaller screens */
+@media (max-width: 768px) {
+    .card {
+        width: 100%; /* Make cards full width on smaller screens */
+        max-width: 400px;
+    }
+}
+/*contact Container*/
+/* Main container for the contact section */
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgb(180, 169, 169);
+    padding: 40px;
+    text-align: center;
+}
+
+/* Centered title */
+.main-title {
+    font-size: 2.5rem;
+    color: black;
+    margin-bottom: 20px;
+}
+
+/* Wrapper for the left and right panels, using Flexbox for responsiveness */
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+    text-align: left;
+}
+
+/* Left panel for contact information */
+.left-panel {
+    flex: 1;
+    padding-right: 20px;
+}
+
+/* Underlined head office title */
+.head-office-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: black;
+    text-decoration: underline;
+    text-decoration-color: black;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+/* Styling for each contact item */
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.contact-item .icon {
+    font-size: 1.8rem;
+    color: black;
+    margin-right: 15px;
+    width: 30px; /* Ensures consistent alignment */
+    text-align: center;
+}
+
+.contact-item .details h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: black;
+}
+
+.contact-item .details p {
+    margin: 5px 0 0;
+    line-height: 1.6;
+    font-size: 1.2rem;
+    color: black;
+}
+
+/* Right panel for the image */
+.right-panel {
+    flex: 1;
+}
+
+.full-height-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the entire area without distortion */
+    border-radius: 8px;
+}
+
+/* Media queries for responsiveness on smaller screens */
+@media (max-width: 768px) {
+    .contact-container {
+        padding: 20px;
+    }
+    .content-wrapper {
+        flex-direction: column; /* Stacks the content vertically */
+    }
+    .left-panel {
+        padding-right: 0;
+    }
+    .head-office-title {
+        text-align: center;
+    }
+    .contact-item {
+        justify-content: center;
+    }
+}
+/*footer*/
+/* Footer Styling */
+.site-footer {
+    background-color: #6C0808;
+    color: #f2f2f2;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-logo img {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.footer-section h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+}
+
+/* Contact Section Icons */
+.contact-info .contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.contact-info .contact-icon {
+    font-size: 18px;
+    color: #fff; /* White icon color */
+    margin-right: 10px;
+    padding-top: 2px;
+}
+
+/* Social Media Section Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icon {
+    font-size: 20px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+.social-icon.facebook {
+    background-color: #3b5998;
+}
+
+.social-icon.instagram {
+    background: #f09433;
+    background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.whatsapp {
+    background-color: #25d366;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid white;
+}
+
+.footer-bottom p {
+    font-size: 22px;
+    color: white;
+}
+
+/* Responsive Design using Media Queries */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-section {
+        border-bottom: 1px solid #444;
+        padding-bottom: 20px;
+    }
+    
+    .footer-section:last-child {
+        border-bottom: none;
+    }
+    
+    .footer-section h4 {
+        border-bottom: none;
+    }
+    
+    .contact-info .contact-item {
+        justify-content: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+     <nav class="navbar-1">
+        <p class="navbar-text">Unlock joy with extra discount on eGift card <u>Shop now</u></p>
+    </nav>
+
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">
+                <img src="images/logo1.png" alt="Logo" width="100%" height="100%">
+            </a>
+        </div>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="newarrivals.html">New Arrivals</a>
+            <a href="category.html">Categories</a>
+            <a href="bridal.html">Bridal</a>
+            <a href="craft.html">Craft</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search"></i>
+            </div>
+            <a href="login.html"><i class="fa fa-user"></i></a>
+            <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="hero-container">
+        <h1>Contact Us</h1>
+    </div>
+
+
+    <div class="main-content">
+        <div class="card-container">
+            <div class="card">
+                <div class="icon-container">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3>FAQ's</h3>
+                <p>Frequently Asked Questions regarding Order, Delivery,Shipping, etc.</p>
+                <button class="check-button">CHECK</button>
+         </div>
+            <div class="card">
+                <div class="icon-container">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>STORE APPOINTMENT</h3>
+                <p>Visit store and checkout our latest collection *Minimum order amount will be Rs.15,000 INR*</p>
+                <button class="book-button">BOOK</button>
+            </div>
+            <div class="card">
+                <div class="icon-container">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>VIDEO PURCHASE APPOINTMENT</h3>
+                <p>Schedule video call to check samples and build trust with us so you can place order online</p>
+                <button class="purchase-button">PURCHASE</button>
+            </div>
+
+        </div>
+    </div>
+
+     <br>
+     <br>
+     <div class="contact-container">
+        <h1 class="main-title">CONTACT US</h1>
+        <div class="content-wrapper">
+            <div class="left-panel">
+                <h2 class="head-office-title">HEAD OFFICE</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt icon"></i>
+                        <div class="details">
+                            <h3>Address :</h3>
+                            <p>Manek Ratna<br>3rd Floor, block No. 304,<br>Ryna Arcade, Zakeria Road, Malad(West), Maharastra, Mumbai, Pincode : 400064</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone icon"></i>
+                        <div class="details">
+                            <h3>Phone :</h3>
+                            <p>+91-9930955640 | +91-9820212293</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope icon"></i>
+                        <div class="details">
+                            <h3>Email :</h3>
+                            <p>Info@Manekratna.Com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe icon"></i>
+                        <div class="details">
+                            <h3>Website :</h3>
+                            <p>www.Manekratna.Com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <img src="images/cmap.png" alt="Office space" class="full-height-image">
+            </div>
+        </div>
+    </div>
+
+     <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section company-info">
+                <a href="#" class="footer-logo">
+                    <img src="images/fl1.png" alt="Company Logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Bridal</a></li>
+                    <li><a href="#">Craft</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                 <a href="#" class="footer-logo">
+                    <img src="images/fl2.png" alt="Company Logo">
+                </a>
+            </div>
+
+            
+            <div class="footer-section">
+                <h4>USEFUL LINKS</h4>
+                <ul>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Return / Refunds</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section contact-info">
+                <h4>CONTACT US</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <p>Manek Ratna
+                      <br>3rd Floor, Block No. 304,
+                      <br>Ryna Arcade, Zakeria Road, Malad(west),
+                      <br>Maharastra, Mumbai, Pincode : 400064
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <p>+91 8879438031</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-info-circle contact-icon"></i>
+                    <p>info@manekratna.com</p>
+                </div>
+            </div>
+
+            <div class="footer-section social-media">
+                <h4>Keep In Touch</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2021-2025 www.Manekratna.Com All Rights Reserved.</p>
+        </div>
+    </footer>
+
+     <script src="js/script.js"></script>
+</body>
+</html>

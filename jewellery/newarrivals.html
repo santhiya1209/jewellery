@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+    font-family: 'roboto';
+}
+.navbar-1 {
+    background-color: #6C0808; 
+    padding: 15px 0;
+    text-align: center; 
+}
+
+.navbar-text {
+    color: white; 
+    margin: 0; 
+    font-size: 1.2em; 
+}
+
+@media (max-width: 600px) {
+    .navbar-1 {
+        padding: 10px 0;
+    }
+
+    .navbar-text {
+        font-size: 1em; 
+    }
+}
+/*navbar*/
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    border: 2px solid #6C0808;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img {
+    width:100%;
+    height: 80px; /* Adjust logo size */
+}
+
+/* Main navigation links */
+.nav-links {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    gap: 30px; /* Equal gap between links */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Hover effect color */
+}
+
+/* Search bar and icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    border: 2px solid #6C0808;
+    border-radius: 5px;
+    padding: 8px 30px 8px 15px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+    pointer-events: none; /* Prevents icon from blocking input focus */
+}
+
+.nav-icons a {
+    color: black;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icons a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu button for small screens */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- Responsive Styling (Media Queries) --- */
+
+/* For smaller screens (e.g., tablets and mobile) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+        width:100;
+        height: 100px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        text-align: center;
+        overflow: hidden;
+        max-height: 0; /* Initially hidden */
+        transition: max-height 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        max-height: 300px; /* Expands when active */
+    }
+    .nav-links a {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-icons {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-box {
+        order: -1; /* Puts search bar first in the mobile icon group */
+        width: calc(100% - 100px); /* Adjusts width for icons */
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+.title-container {
+    text-align: center; /* Centers the text within the container */
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 90%; /* Ensures responsiveness by limiting width */
+    box-sizing: border-box; /* Includes padding and border in the element's total width and height */
+}
+
+h1 {
+    margin: 0; /* Removes default margin from h1 */
+    color: black;
+    font-size: 2em; /* Responsive font size */
+}
+
+/* Media query for smaller screens (optional, for finer control) */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.5em; /* Adjust font size for smaller screens */
+    }
+    .title-container {
+        padding: 15px;
+    }
+}
+/*container3*/
+.container-3 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.card {
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    flex: 1 1 300px; /* Responsive sizing for cards */
+    max-width: 350px;
+    height: auto;
+}
+
+.card-image {
+    width: 100%;
+    height:300px;
+   
+}
+
+.card-title {
+    font-size: 1.2rem;
+    color: black;
+    margin-bottom: 20px;
+}
+
+/* --- Buttons --- */
+.card-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+}
+
+.add-to-cart-btn, .bulk-order-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn {
+    border: 2px solid hsl(0, 69%, 45%);
+    color: hsl(0, 69%, 45%);
+}
+
+.add-to-cart-btn:hover {
+    background-color: white;
+}
+
+.bulk-order-btn {
+    border: 2px solid hsl(0, 69%, 45%);
+    color: hsl(0, 69%, 45%);
+}
+
+.bulk-order-btn:hover {
+    background-color: white;
+}
+
+/* --- Popup Modal --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+.popup-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.cart-icon-brown {
+    color: #8b4513; /* Brown color */
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .container-3 {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .card {
+        max-width: 90%;
+    }
+    
+    .card-buttons {
+        flex-direction: column;
+    }
+    
+    .add-to-cart-btn, .bulk-order-btn {
+        width: 100%;
+    }
+}
+/*footer*/
+.site-footer {
+    background-color: #6C0808;
+    color: #f2f2f2;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-logo img {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.footer-section h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+}
+
+/* Contact Section Icons */
+.contact-info .contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.contact-info .contact-icon {
+    font-size: 18px;
+    color: #fff; /* White icon color */
+    margin-right: 10px;
+    padding-top: 2px;
+}
+
+/* Social Media Section Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icon {
+    font-size: 20px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+.social-icon.facebook {
+    background-color: #3b5998;
+}
+
+.social-icon.instagram {
+    background: #f09433;
+    background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.whatsapp {
+    background-color: #25d366;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid white;
+}
+
+.footer-bottom p {
+    font-size: 22px;
+    color: white;
+}
+
+/* Responsive Design using Media Queries */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-section {
+        border-bottom: 1px solid #444;
+        padding-bottom: 20px;
+    }
+    
+    .footer-section:last-child {
+        border-bottom: none;
+    }
+    
+    .footer-section h4 {
+        border-bottom: none;
+    }
+    
+    .contact-info .contact-item {
+        justify-content: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+     <nav class="navbar-1">
+        <p class="navbar-text">Unlock joy with extra discount on eGift card <u>Shop now</u></p>
+    </nav>
+
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">
+                <img src="images/logo1.png" alt="Logo" width="100%" height="100%">
+            </a>
+        </div>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="newarrivals.html">New Arrivals</a>
+            <a href="category.html">Categories</a>
+            <a href="bridal.html">Bridal</a>
+            <a href="craft.html">Craft</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search"></i>
+            </div>
+            <a href="login.html"><i class="fa fa-user"></i></a>
+            <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+
+     <div class="title-container">
+        <h1>New Arrivals</h1>
+    </div>
+
+    <div class="container-3">
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="images/na1.jpg" alt="Product 1" class="card-image">
+            <h3 class="card-title">Kundan Jewellery High Gold Pol...</h3>
+            <div class="card-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <button class="bulk-order-btn">Bulk Order</button>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="images/na2.jpg" alt="Product 2" class="card-image">
+            <h3 class="card-title">Kundan Jewellery High Gold Pol...</h3>
+            <div class="card-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <button class="bulk-order-btn">Bulk Order</button>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="images/na3.jpg" alt="Product 3" class="card-image">
+            <h3 class="card-title">Kundan Jewellery High Gold Pol...</h3>
+            <div class="card-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <button class="bulk-order-btn">Bulk Order</button>
+            </div>
+        </div>
+    </div>
+
+     <div class="container-3">
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="images/na4.jpg" alt="Product 1" class="card-image">
+            <h3 class="card-title">Kundan Jewellery High Gold Pol...</h3>
+            <div class="card-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <button class="bulk-order-btn">Bulk Order</button>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="images/na5.jpg" alt="Product 2" class="card-image">
+            <h3 class="card-title">Kundan Jewellery High Gold Pol...</h3>
+            <div class="card-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <button class="bulk-order-btn">Bulk Order</button>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="images/b7.jpg" alt="Product 3" class="card-image">
+            <h3 class="card-title">Kundan Jewellery High Gold Pol...</h3>
+            <div class="card-buttons">
+                <button class="add-to-cart-btn">Add to Cart</button>
+                <button class="bulk-order-btn">Bulk Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- The popup modal -->
+    <div id="cartPopup" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="popup-message">
+                <i class="fas fa-shopping-cart cart-icon-brown"></i>
+                <p>Item has been added to your cart!</p>
+            </div>
+        </div>
+    </div>
+
+     <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section company-info">
+                <a href="#" class="footer-logo">
+                    <img src="images/fl1.png" alt="Company Logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Bridal</a></li>
+                    <li><a href="#">Craft</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                 <a href="#" class="footer-logo">
+                    <img src="images/fl2.png" alt="Company Logo">
+                </a>
+            </div>
+
+            
+            <div class="footer-section">
+                <h4>USEFUL LINKS</h4>
+                <ul>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Return / Refunds</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section contact-info">
+                <h4>CONTACT US</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <p>Manek Ratna
+                      <br>3rd Floor, Block No. 304,
+                      <br>Ryna Arcade, Zakeria Road, Malad(west),
+                      <br>Maharastra, Mumbai, Pincode : 400064
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <p>+91 8879438031</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-info-circle contact-icon"></i>
+                    <p>info@manekratna.com</p>
+                </div>
+                 <div class="footer-section social-media">
+                <h4>Keep In Touch</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            </div>
+
+           
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2021-2025 www.Manekratna.Com All Rights Reserved.</p>
+        </div>
+    </footer>
+
+     <script src="js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+    font-family: 'roboto';
+}
+.navbar-1 {
+    background-color: #6C0808; 
+    padding: 15px 0;
+    text-align: center; 
+}
+
+.navbar-text {
+    color: white; 
+    margin: 0; 
+    font-size: 1.2em; 
+}
+
+@media (max-width: 600px) {
+    .navbar-1 {
+        padding: 10px 0;
+    }
+
+    .navbar-text {
+        font-size: 1em; 
+    }
+}
+/*navbar*/
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #fff;
+    border: 2px solid #6C0808;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img {
+    width:100%;
+    height: 80px; /* Adjust logo size */
+}
+
+/* Main navigation links */
+.nav-links {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+    gap: 30px; /* Equal gap between links */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Hover effect color */
+}
+
+/* Search bar and icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    border: 2px solid #6C0808;
+    border-radius: 5px;
+    padding: 8px 30px 8px 15px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+    pointer-events: none; /* Prevents icon from blocking input focus */
+}
+
+.nav-icons a {
+    color: black;
+    font-size: 1.4rem;
+    transition: color 0.3s ease;
+}
+
+.nav-icons a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu button for small screens */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- Responsive Styling (Media Queries) --- */
+
+/* For smaller screens (e.g., tablets and mobile) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+        width:100;
+        height: 100px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        text-align: center;
+        overflow: hidden;
+        max-height: 0; /* Initially hidden */
+        transition: max-height 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        max-height: 300px; /* Expands when active */
+    }
+    .nav-links a {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-icons {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-box {
+        order: -1; /* Puts search bar first in the mobile icon group */
+        width: calc(100% - 100px); /* Adjusts width for icons */
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+/* Main container styles */
+.container-1 {
+    width: 100%;
+    max-width: 1000px;
+    background-color: #fff;
+    padding: 30px;
+    margin: 0 auto;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Payment title styling */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.payment-title {
+    font-size: 2rem;
+    color: black;
+    margin: 0;
+}
+
+/* Divider with circles styling */
+.divider-with-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.divider-with-circle .line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: #6C0808;
+}
+
+.circle-container {
+    padding: 0 10px;
+
+}
+
+.outer-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-circle {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #a52a2a; /* Brown color */
+}
+
+/* Form sections styling */
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-section {
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.section-header h2 {
+    margin: 0 0 5px;
+    font-size: 1.4rem;
+    color: #0f0202;
+}
+
+.section-header span,
+.secure-text,
+.shipping-info {
+     font-size: 1.2rem;
+    
+}
+
+/* Horizontal alignment for form inputs */
+.form-row {
+    display: flex;
+    gap: 15px;
+    color:black;
+}
+
+.form-group {
+    flex: 1;
+     font-size: 1.2rem;
+    margin-top: 15px;
+    color:black;
+}
+
+.form-group.full-width{
+    flex: none; /* Override flex for full width inputs */
+    width: 100%;
+    color:black;
+}
+
+.form-group input {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    border:1px solid blue;
+    color:black;
+    border-radius: 5px;
+}
+
+/* Payment options styling */
+.payment-options {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #f8b0b0;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.payment-box {
+   background-color: #f8b0b0;
+    border-radius: 6px;
+    padding: 15px;
+    font-size: 1.2rem;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.payment-method input[type="radio"] {
+    margin-right: 10px;
+}
+
+.payment-method label {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.gateway-icons img {
+    margin-left: 10px;
+}
+
+.payment-icons {
+    display: flex;
+    gap: 5px;
+    font-size: 20px;
+}
+
+/* Pay Now button styling */
+.form-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.pay-now-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #6C0808;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pay-now-button:hover {
+    background-color: #45a049;
+}
+
+/* Responsive design using media queries */
+@media (max-width: 768px) {
+    .container-1 {
+        padding: 20px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .form-group {
+        margin-top: 10px;
+    }
+    .form-group.full-width {
+        margin-top: 10px;
+    }
+}
+/*footer*/
+.site-footer {
+    background-color: #6C0808;
+    color: #f2f2f2;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-logo img {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.footer-section h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+}
+
+/* Contact Section Icons */
+.contact-info .contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.contact-info .contact-icon {
+    font-size: 18px;
+    color: #fff; /* White icon color */
+    margin-right: 10px;
+    padding-top: 2px;
+}
+
+/* Social Media Section Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icon {
+    font-size: 20px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+.social-icon.facebook {
+    background-color: #3b5998;
+}
+
+.social-icon.instagram {
+    background: #f09433;
+    background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-icon.whatsapp {
+    background-color: #25d366;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid white;
+}
+
+.footer-bottom p {
+    font-size: 22px;
+    color: white;
+}
+
+/* Responsive Design using Media Queries */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .footer-section {
+        border-bottom: 1px solid #444;
+        padding-bottom: 20px;
+    }
+    
+    .footer-section:last-child {
+        border-bottom: none;
+    }
+    
+    .footer-section h4 {
+        border-bottom: none;
+    }
+    
+    .contact-info .contact-item {
+        justify-content: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+     <nav class="navbar-1">
+        <p class="navbar-text">Unlock joy with extra discount on eGift card <u>Shop now</u></p>
+    </nav>
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">
+                <img src="images/logo1.png" alt="Logo" width="100%" height="100%">
+            </a>
+        </div>  
+        <nav class="nav-links" id="navLinks">
+            <a href="#">Home</a>
+            <a href="#">New Arrivals</a>
+            <a href="#">Categories</a>
+            <a href="#">Bridal</a>
+            <a href="#">Craft</a>
+            <a href="#">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search"></i>
+            </div>
+            <a href="#"><i class="fa fa-user"></i></a>
+            <a href="#"><i class="fa fa-shopping-cart"></i></a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+
+     <div class="container-1">
+        <div class="header">
+            <h1 class="payment-title">Payment</h1>
+        </div>
+
+        <div class="divider-with-circle">
+            <div class="line"></div>
+            <div class="circle-container">
+                <div class="outer-circle">
+                    <div class="inner-circle"></div>
+                </div>
+            </div>
+            <div class="line"></div>
+        </div>
+
+        <form class="payment-form">
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Contact</h2>
+                </div>
+                <div class="form-group full-width">
+                    <input type="email" placeholder="Email Or Phone Number" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Delivery</h2>
+                </div>
+                 <div class="form-group full-width">
+                    <input type="email" placeholder="Country/Region" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="First name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Last name" required>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <input type="text" placeholder="Address" required>
+                </div>
+                <div class="form-group full-width">
+                    <input type="text" placeholder="Apartment">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="City" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="State" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Pin code" required>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <input type="tel" placeholder="Phone number" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Shipping Address</h2>
+                     <div class="form-group full-width">
+                    <input type="email" placeholder="Enter your shipping address to view available shipping methods" required>
+                </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Payment</h2>
+                    <p class="secure-text">All Transactions Are Secure And Encrypted.</p>
+                </div>
+                
+                <div class="payment-options">
+                    <div class="payment-box">
+                        <div class="payment-method">
+                            <input type="radio" id="phonepe" name="payment-method" value="phonepe" checked>
+                            <label for="phonepe">
+                                PhonePe Payment Gateway(Gpay, Cards & Netbanking)
+                               
+                            </label>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <img src="images/rupay.png" alt="rupay icon">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-box">
+                        <div class="payment-method">
+                            <input type="radio" id="netbanking" name="payment-method" value="netbanking">
+                            <label for="netbanking">Netbanking / UPI Payment</label>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-box">
+                        <div class="payment-method">
+                            <input type="radio" id="credit-debit" name="payment-method" value="credit-debit">
+                            <label for="credit-debit">Credit / Debit</label>
+                        </div>
+                    </div>
+
+                    <div class="payment-box">
+                        <div class="payment-method">
+                            <input type="radio" id="cod" name="payment-method" value="cod">
+                            <label for="cod">Cash on Delivery</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="pay-now-button">Pay Now</button>
+            </div>
+        </form>
+    </div>
+
+     <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section company-info">
+                <a href="#" class="footer-logo">
+                    <img src="images/fl1.png" alt="Company Logo">
+                </a>
+            </div>
+            <div class="footer-section">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Bridal</a></li>
+                    <li><a href="#">Craft</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                 <a href="#" class="footer-logo">
+                    <img src="images/fl2.png" alt="Company Logo">
+                </a>
+            </div>
+
+            
+            <div class="footer-section">
+                <h4>USEFUL LINKS</h4>
+                <ul>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Return / Refunds</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section contact-info">
+                <h4>CONTACT US</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <p>Manek Ratna
+                      <br>3rd Floor, Block No. 304,
+                      <br>Ryna Arcade, Zakeria Road, Malad(west),
+                      <br>Maharastra, Mumbai, Pincode : 400064
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <p>+91 8879438031</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-info-circle contact-icon"></i>
+                    <p>info@manekratna.com</p>
+                </div>
+                 <div class="footer-section social-media">
+                <h4>Keep In Touch</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            </div>
+
+           
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2021-2025 www.Manekratna.Com All Rights Reserved.</p>
+        </div>
+    </footer>
+
+     <script src="js/script.js"></script>
+</body>
+</html>
+   
